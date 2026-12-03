@@ -1,3 +1,7 @@
-.App {
-  text-align: center;
+.navbar{
+  list-style-type: none;
+
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
 }

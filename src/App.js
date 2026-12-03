@@ -1,31 +1,26 @@
-import { useState } from "react";
 import "./App.css";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Blog from "./pages/Blog";
+import Contact from "./pages/Contact";
+import Navbar from "./pages/Navbar";
 
 function App() {
-
-  const [state, setState] = useState(0);
-  const [color, setColor] = useState("white")
-
-  const handleLike = () => {
-    setState(state + 1)
-    setColor("green")
-  }
-
-  const handleDislike = () => {
-    setState(state - 1)
-    setColor("red");
-  }
-
   return (
-    <div className="App">
-      <h2 style={{backgroundColor: color}}>{state}</h2>
+    <BrowserRouter>
+      <Navbar />
 
-      <button onClick={handleLike}>Like 👍</button>
-      <button onClick={handleDislike}>Dislike 👎</button>
-    </div>
+      <hr />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
 export default App;
-
-// Hooks -> useState
